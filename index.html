@@ -3975,10 +3975,10 @@
     const themeToggleBtn = document.getElementById('themeToggle');
     const storedTheme = localStorage.getItem('portfolio-theme');
 
-    if (storedTheme === 'light') {
-      document.documentElement.setAttribute('data-theme', 'light');
-    } else {
+    if (storedTheme === 'dark') {
       document.documentElement.removeAttribute('data-theme');
+    } else {
+      document.documentElement.setAttribute('data-theme', 'light');
     }
 
     themeToggleBtn.addEventListener('click', () => {
