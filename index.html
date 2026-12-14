@@ -374,6 +374,11 @@
       z-index: 2;
     }
 
+    .hero > .container {
+      width: 100%;
+      min-width: 0;
+    }
+
     section {
       padding: 6.5rem 0;
       position: relative;
@@ -770,16 +775,19 @@
     .hero {
       padding: 6.5rem 0 3.5rem;
       min-height: 85vh;
+      min-height: 85svh;
       display: flex;
       align-items: center;
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
       gap: 3.5rem;
       align-items: center;
     }
+
+    .hero-grid > * { min-width: 0; }
 
     .badge-status {
       display: inline-flex;
@@ -830,6 +838,7 @@
       font-weight: 600;
       margin-bottom: 1.25rem;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 0.5rem;
     }
@@ -2698,6 +2707,10 @@
       max-width: 100%;
     }
 
+    img, video {
+      height: auto;
+    }
+
     @media (max-width: 1440px) {
       .container,
       .nav-container,
@@ -2712,7 +2725,8 @@
 
     @media (max-width: 1024px) {
       .container,
-      .nav-container {
+      .nav-container,
+      .hero > .container {
         width: min(100% - 2.5rem, 1200px);
       }
       .nav-container { padding-inline: 0; }
@@ -2728,16 +2742,17 @@
       .avatar-card { max-width: 300px; }
       .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .highlights-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .skills-categories { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .cert-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .contact-layout { grid-template-columns: 1fr 1fr; }
+      .cert-carousel-shell { width: 100%; }
       .timeline { max-width: 100%; }
     }
 
     @media (max-width: 767px) {
       .container,
-      .nav-container {
+      .nav-container,
+      .hero > .container {
         width: min(100% - 2rem, 1200px);
       }
       .navbar { min-height: 64px; }
@@ -2767,24 +2782,27 @@
       .nav-link.active::after { display: none; }
       .btn-contact-nav { display: none; }
       .hero-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         text-align: center;
         gap: 2.25rem;
       }
+      .hero-grid > * { min-width: 0; }
       .hero-content { order: 2; }
       .hero-avatar-wrapper { order: 1; }
       .hero-title { font-size: clamp(2.25rem, 9vw, 2.75rem); }
       .hero-subtitle,
       .hero-actions,
       .hero-meta { justify-content: center; }
-      .hero-subtitle { line-height: 1.8; }
+      .hero-subtitle {
+        flex-wrap: wrap;
+        line-height: 1.8;
+      }
       .hero-bio { margin-inline: auto; }
       .avatar-card { max-width: 260px; margin: 0 auto; }
       .stats-grid,
       .highlights-grid,
-      .skills-grid,
+      .skills-categories,
       .projects-grid,
-      .cert-grid,
       .contact-layout {
         grid-template-columns: 1fr;
       }
@@ -2807,7 +2825,8 @@
     @media (max-width: 480px) {
       html { font-size: 15px; }
       .container,
-      .nav-container {
+      .nav-container,
+      .hero > .container {
         width: min(100% - 1.25rem, 1200px);
       }
       .brand { gap: 0.5rem; }
@@ -2841,8 +2860,11 @@
       .certificate-card,
       .contact-card { border-radius: var(--radius-md); }
       .project-card { min-width: 0; }
-      .projects-grid,
-      .cert-grid { grid-template-columns: minmax(0, 1fr); }
+      .projects-grid { grid-template-columns: minmax(0, 1fr); }
+      .skills-categories { grid-template-columns: minmax(0, 1fr); }
+      .cert-carousel-topbar { flex-direction: column; align-items: center; }
+      .cert-page-dots { justify-content: center; }
+      .email-value-text { overflow-wrap: anywhere; }
       .cert-body { padding: 1.25rem; }
       .cert-preview-btn { padding: 0.75rem; }
       .cert-preview-btn img { max-height: 220px; }
