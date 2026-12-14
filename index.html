@@ -278,6 +278,42 @@
       gap: 0.75rem;
     }
 
+    .nav-menu-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 50%;
+      background: var(--bg-surface-elevated);
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .nav-menu-toggle span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .nav-menu-toggle.is-open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .nav-menu-toggle.is-open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .nav-menu-toggle.is-open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
     /* Dark mode toggle */
     .theme-toggle {
       background: var(--bg-surface-elevated);
@@ -2657,49 +2693,172 @@
       border-color: rgba(99, 102, 241, 0.10);
     }
 
-    /* Responsive */
-    @media (max-width: 900px) {
+    /* Responsive layouts */
+    img, video, canvas {
+      max-width: 100%;
+    }
+
+    @media (max-width: 1440px) {
+      .container,
+      .nav-container,
+      .hero-grid,
+      .section-header,
+      .contact-card {
+        max-width: 1180px;
+      }
+      .hero-title { font-size: clamp(3rem, 5vw, 3.35rem); }
+      .section-title { font-size: clamp(2rem, 3vw, 2.35rem); }
+    }
+
+    @media (max-width: 1024px) {
+      .container,
+      .nav-container {
+        width: min(100% - 2.5rem, 1200px);
+      }
+      .nav-container { padding-inline: 0; }
+      .nav-links { gap: 0.75rem 1.1rem; }
+      .nav-link { font-size: 0.82rem; }
+      .brand { font-size: 1rem; }
+      .nav-social-link { display: none; }
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+        gap: 2.5rem;
+      }
+      .hero-title { font-size: clamp(2.6rem, 5vw, 3.1rem); }
+      .avatar-card { max-width: 300px; }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .highlights-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cert-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .contact-layout { grid-template-columns: 1fr 1fr; }
+      .timeline { max-width: 100%; }
+    }
+
+    @media (max-width: 767px) {
+      .container,
+      .nav-container {
+        width: min(100% - 2rem, 1200px);
+      }
+      .navbar { min-height: 64px; }
+      .nav-container { min-height: 64px; }
+      .nav-menu-toggle { display: flex; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: calc(100% + 1px);
+        left: 1rem;
+        right: 1rem;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 0.65rem;
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-md);
+        background: var(--bg-surface-solid);
+        box-shadow: var(--card-shadow);
+      }
+      .nav-links.is-open { display: flex; }
+      .nav-link {
+        display: block;
+        padding: 0.75rem 0.9rem;
+        font-size: 0.95rem;
+      }
+      .nav-link.active::after { display: none; }
+      .btn-contact-nav { display: none; }
       .hero-grid {
         grid-template-columns: 1fr;
         text-align: center;
-        gap: 2.5rem;
+        gap: 2.25rem;
       }
-      .hero-title { font-size: 2.6rem; }
-      .hero-subtitle { justify-content: center; }
-      .hero-actions, .hero-meta { justify-content: center; }
-      .hero-avatar-wrapper { order: -1; }
-      .avatar-card { max-width: 250px; margin: 0 auto; }
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
-      .highlights-grid { grid-template-columns: 1fr; }
-      .education-card { flex-direction: column; text-align: center; }
+      .hero-content { order: 2; }
+      .hero-avatar-wrapper { order: 1; }
+      .hero-title { font-size: clamp(2.25rem, 9vw, 2.75rem); }
+      .hero-subtitle,
+      .hero-actions,
+      .hero-meta { justify-content: center; }
+      .hero-subtitle { line-height: 1.8; }
+      .hero-bio { margin-inline: auto; }
+      .avatar-card { max-width: 260px; margin: 0 auto; }
+      .stats-grid,
+      .highlights-grid,
+      .skills-grid,
+      .projects-grid,
+      .cert-grid,
+      .contact-layout {
+        grid-template-columns: 1fr;
+      }
+      .section { padding: 4.5rem 0; }
+      .section-title { font-size: clamp(1.75rem, 7vw, 2.1rem); }
+      .section-header { margin-bottom: 2.25rem; }
+      .education-card,
       .edu-left { flex-direction: column; }
-      .contact-layout { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 600px) {
-      .nav-links { display: none; }
-      .hero-title { font-size: 2.15rem; }
-      .section-title { font-size: 1.85rem; }
-      .stats-grid { grid-template-columns: 1fr; }
-      .projects-grid { grid-template-columns: 1fr; }
+      .education-card { text-align: center; }
+      .edu-right { align-items: center; }
       .timeline::before { left: 10px; }
       .timeline-item { padding-left: 36px; }
       .timeline-dot { left: 1px; }
+      .contact-card { padding: 2.25rem 1.25rem; }
+      .direct-email-box { flex-direction: column; align-items: stretch; }
+      .btn-copy-email { width: 100%; justify-content: center; }
+      .footer-content { flex-direction: column; text-align: center; }
+    }
+
+    @media (max-width: 480px) {
+      html { font-size: 15px; }
+      .container,
+      .nav-container {
+        width: min(100% - 1.25rem, 1200px);
+      }
+      .brand { gap: 0.5rem; }
+      .brand-avatar-mini { width: 32px; height: 32px; }
+      .brand span {
+        max-width: 170px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .nav-actions { gap: 0.45rem; }
+      .theme-toggle,
+      .nav-menu-toggle { width: 38px; height: 38px; }
+      .hero { min-height: auto; padding: 3.5rem 0 3rem; }
+      .hero-title { font-size: clamp(2rem, 10vw, 2.35rem); }
+      .hero-subtitle { font-size: 0.78rem; }
+      .hero-separator { margin: 0 0.2rem; }
+      .hero-bio { font-size: 0.92rem; }
+      .hero-actions { display: grid; grid-template-columns: 1fr; }
+      .hero-actions .btn { width: 100%; justify-content: center; }
+      .hero-meta { align-items: center; }
+      .meta-item { max-width: 100%; font-size: 0.78rem; }
+      .avatar-card { max-width: 220px; }
+      .badge-status { max-width: 100%; font-size: 0.72rem; }
+      .section { padding: 3.75rem 0; }
+      .section-title { font-size: 1.75rem; }
+      .section-desc { font-size: 0.9rem; }
+      .stats-grid { grid-template-columns: 1fr; }
+      .skill-cat-card,
+      .project-card,
+      .certificate-card,
+      .contact-card { border-radius: var(--radius-md); }
+      .project-card { min-width: 0; }
+      .projects-grid,
+      .cert-grid { grid-template-columns: minmax(0, 1fr); }
       .cert-body { padding: 1.25rem; }
-      .cert-preview-btn { padding: 0.85rem; }
-      .cert-preview-btn img { max-height: 250px; }
+      .cert-preview-btn { padding: 0.75rem; }
+      .cert-preview-btn img { max-height: 220px; }
       .cert-verify-link { margin-left: 0; }
       .cert-side-arrow {
-        position: absolute;
-        top: 120px;
-        z-index: 6;
-        width: 40px;
-        height: 40px;
+        top: 105px;
+        width: 38px;
+        height: 38px;
       }
-      .cert-side-prev { left: 0.5rem; }
-      .cert-side-next { right: 0.5rem; }
-      .contact-card { padding: 2rem 1.25rem; }
-      .footer-content { flex-direction: column; justify-content: center; }
+      .cert-side-prev { left: 0.25rem; }
+      .cert-side-next { right: 0.25rem; }
+      .contact-card { padding: 1.75rem 1rem; }
+      .form-buttons-row { width: 100%; }
+      .btn-submit-form { width: 100%; justify-content: center; }
+      .cert-modal-dialog { width: calc(100% - 1.25rem); padding: 0.75rem; }
+      .footer-content { gap: 0.5rem; font-size: 0.78rem; }
     }
   </style>
 </head>
@@ -2746,6 +2905,11 @@
           </svg>
         </a>
         <a href="#contact" class="btn-contact-nav">Let's Talk</a>
+        <button type="button" class="nav-menu-toggle" id="navMenuToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open navigation menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
       </div>
     </div>
   </nav>
@@ -3805,6 +3969,36 @@
         localStorage.setItem('portfolio-theme', 'light');
       }
     });
+
+    // Responsive mobile navigation
+    const navMenuToggle = document.getElementById('navMenuToggle');
+    const navLinksContainer = document.querySelector('.nav-links');
+
+    if (navMenuToggle && navLinksContainer) {
+      navLinksContainer.id = 'navLinks';
+
+      const closeMobileMenu = () => {
+        navLinksContainer.classList.remove('is-open');
+        navMenuToggle.classList.remove('is-open');
+        navMenuToggle.setAttribute('aria-expanded', 'false');
+        navMenuToggle.setAttribute('aria-label', 'Open navigation menu');
+      };
+
+      navMenuToggle.addEventListener('click', () => {
+        const isOpen = navLinksContainer.classList.toggle('is-open');
+        navMenuToggle.classList.toggle('is-open', isOpen);
+        navMenuToggle.setAttribute('aria-expanded', String(isOpen));
+        navMenuToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+      });
+
+      navLinksContainer.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', closeMobileMenu);
+      });
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 767) closeMobileMenu();
+      });
+    }
 
     const movingGradientHeadings = document.querySelectorAll(
       'h2, .project-category-header h3, .side-heading-about, .side-heading-experience, .side-heading-projects, .side-heading-skills, .side-heading-certificates, .side-heading-contact'
